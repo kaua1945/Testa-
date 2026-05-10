@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ✅ SEU CÓDIGO DO ADSENSE AQUI JÁ COLOCADO -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8191115439773659"
+     crossorigin="anonymous"></script>
+
+    <title>LemeHost Clone | Hospedagem de Jogos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        leme: {
+                            principal: '#2C3E50',
+                            verde: '#16A085',
+                            azul: '#2980B9',
+                            cinza: '#34495E',
+                            escuro: '#1A242F',
+                            claro: '#ECF0F1',
+                            vermelho: '#E74C3C'
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-hover { @apply transition-all duration-200 hover:scale-[1.01] hover:shadow-lg; }
+            .btn-gradient { background: linear-gradient(135deg, #16A085 0%, #1ABC9C 100%); }
+            .bg-fade { background: rgba(26, 36, 47, 0.7); }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-leme-escuro text-leme-claro font-sans overflow-x-hidden">
+
+    <!-- CABEÇALHO IGUAL AO ORIGINAL -->
+    <header class="w-full bg-leme-principal border-b border-leme-cinza/50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- LOGO -->
+            <div class="flex items-center gap-2">
+                <h1 class="text-[20px] font-bold text-white">lemehost.com <span class="text-leme-verde text-sm">V2</span></h1>
+            </div>
+
+            <!-- MENU DESKTOP -->
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a href="#" class="text-gray-200 hover:text-leme-verde transition-colors">Home</a>
+                <a href="#" class="text-gray-200 hover:text-leme-verde transition-colors">Services</a>
+                <a href="#" class="text-gray-200 hover:text-leme-verde transition-colors">Forum</a>
+                <a href="#" class="text-gray-200 hover:text-leme-verde transition-colors">Login</a>
+                <a href="#" class="text-gray-200 hover:text-leme-verde transition-colors">Signup</a>
+                <a href="#criar" class="bg-leme-verde px-4 py-2 rounded-md text-white font-medium hover:bg-leme-verde/90 transition shadow-md">Create server</a>
+            </nav>
+
+            <!-- MENU MOBILE -->
+            <button class="md:hidden text-xl text-white" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="md:hidden hidden bg-leme-principal border-t border-leme-cinza" id="mobileMenu">
+            <div class="px-4 py-3 flex flex-col gap-2 text-sm">
+                <a href="#" class="py-2 border-b border-leme-cinza/50">Home</a>
+                <a href="#" class="py-2 border-b border-leme-cinza/50">Services</a>
+                <a href="#" class="py-2 border-b border-leme-cinza/50">Forum</a>
+                <a href="#" class="py-2 border-b border-leme-cinza/50">Login</a>
+                <a href="#" class="py-2 border-b border-leme-cinza/50">Signup</a>
+                <a href="#criar" class="bg-leme-verde text-center py-2 rounded-md mt-2 text-white">Create server</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="py-20 px-4 bg-leme-principal/30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1019/1920/1080')] bg-cover bg-center opacity-10"></div>
+        <div class="absolute inset-0 bg-leme-escuro/80"></div>
+
+        <div class="container mx-auto max-w-5xl relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.7rem,4vw,2.8rem)] font-bold leading-tight mb-4">Need a secure place to host your games?</h2>
+                <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+                    Lemehost offers perfect server solutions for all your game hosting needs. From Minecraft to Counter-Strike, and Grand Theft Auto, we offer free cloud hosting plans for many of your favorite games and affordable upgrades.
+                </p>
+                <a href="#criar" class="btn-gradient px-8 py-4 rounded-lg font-semibold text-lg mt-8 inline-block shadow-lg hover:shadow-leme-verde/20 transition-all">
+                    🖥️ Create server
+                </a>
+            </div>
+
+            <!-- PAINEL DE EXEMPLO -->
+            <div class="bg-leme-cinza/60 rounded-xl border border-leme-verde/20 shadow-2xl overflow-hidden max-w-3xl mx-auto">
+                <div class="bg-leme-principal px-4 py-2 flex items-center justify-between border-b border-leme-cinza">
+                    <span class="text-sm font-medium">Server Console</span>
+                    <span class="text-xs text-leme-verde flex items-center gap-1"><span class="w-2 h-2 bg-leme-verde rounded-full"></span> running</span>
+                </div>
+                <div class="bg-black/80 text-green-400 p-4 h-[200px] text-xs overflow-y-auto font-mono">
+                    [INFO] Server started successfully<br>
+                    [INFO] Loading gamemode...<br>
+                    [INFO] Filterscripts loaded<br>
+                    [INFO] Server listening on 135.148.164.122:7823<br>
+                    [INFO] Max players: 50<br>
+                    [INFO] Anti-DDoS enabled<br>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: POR QUE USAR -->
+    <section class="py-20 px-4 bg-leme-escuro">
+        <div class="container mx-auto max-w-6xl">
+            <h3 class="text-[clamp(1.4rem,3vw,2rem)] font-bold mb-4 text-center">Top Reasons to Use Lemehost</h3>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Why choose us? There are so many reasons!</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-leme-cinza/40 p-5 rounded-lg border border-leme-verde/10 card-hover">
+                    <h4 class="text-lg font-semibold text-leme-verde mb-2">Astonishingly high-powered hardware</h4>
+                    <p class="text-gray-300 text-sm">NVMe SSD, high CPU, low latency worldwide.</p>
+                </div>
+                <div class="bg-leme-cinza/40 p-5 rounded-lg border border-leme-verde/10 card-hover">
+                    <h4 class="text-lg font-semibold text-leme-verde mb-2">Instant setup</h4>
+                    <p class="text-gray-300 text-sm">Your server ready in 2 minutes, fully configured.</p>
+                </div>
+                <div class="bg-leme-cinza/40 p-5 rounded-lg border border-leme-verde/10 card-hover">
+                    <h4 class="text-lg font-semibold text-leme-verde mb-2">Anti-DDoS Protection</h4>
+                    <p class="text-gray-300 text-sm">Protected 24/7 against all attacks.</p>
+                </div>
+                <div class="bg-leme-cinza/40 p-5 rounded-lg border border-leme-verde/10 card-hover">
+                    <h4 class="text-lg font-semibold text-leme-verde mb-2">Unlimited slots</h4>
+                    <p class="text-gray-300 text-sm">No player limits, grow your community freely.</p>
+                </div>
+                <div class="bg-leme-cinza/40 p-5 rounded-lg border border-leme-verde/10 card-hover">
+                    <h4 class="text-lg font-semibold text-leme-verde mb-2">Easy File Manager</h4>
+                    <p class="text-gray-300 text-sm">Edit, upload, download files directly in browser.</p>
+                </div>
+                <div class="bg-leme-cinza/40 p-5 rounded-lg border border-leme-verde/10 card-hover">
+                    <h4 class="text-lg font-semibold text-leme-verde mb-2">Free plans available</h4>
+                    <p class="text-gray-300 text-sm">Start at $0.00, upgrade anytime you want.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: ESCOLHER JOGO / CRIAR SERVIDOR -->
+    <section class="py-20 px-4 bg-leme-principal/20" id="criar">
+        <div class="container mx-auto max-w-4xl">
+            <h3 class="text-[clamp(1.4rem,3vw,2rem)] font-bold mb-10 text-center">Choose Game Hosting</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+                <!-- SA-MP -->
+                <div class="bg-leme-cinza/50 rounded-lg p-5 border border-leme-verde/20 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-lg font-bold">SA-MP (Linux)</h4>
+                        <span class="bg-leme-verde text-white text-xs px-2 py-1 rounded">Free</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">San Andreas Multiplayer hosting. Full access, config files, plugins support.</p>
+                    <a href="#planos" class="block w-full text-center bg-leme-verde/20 hover:bg-leme-verde/30 text-leme-verde py-2 rounded transition">Select</a>
+                </div>
+
+                <!-- FiveM -->
+                <div class="bg-leme-cinza/50 rounded-lg p-5 border border-leme-verde/20 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-lg font-bold">FiveM</h4>
+                        <span class="bg-leme-verde text-white text-xs px-2 py-1 rounded">Free</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">GTA V Roleplay hosting. High performance, ready for big servers.</p>
+                    <a href="#planos" class="block w-full text-center bg-leme-verde/20 hover:bg-leme-verde/30 text-leme-verde py-2 rounded transition">Select</a>
+                </div>
+
+                <!-- MTA -->
+                <div class="bg-leme-cinza/50 rounded-lg p-5 border border-leme-verde/20 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-lg font-bold">Multi Theft Auto</h4>
+                        <span class="bg-leme-verde text-white text-xs px-2 py-1 rounded">Free</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">MTA:SA hosting, Lua scripting, full control panel.</p>
+                    <a href="#planos" class="block w-full text-center bg-leme-verde/20 hover:bg-leme-verde/30 text-leme-verde py-2 rounded transition">Select</a>
+                </div>
+
+                <!-- Minecraft -->
+                <div class="bg-leme-cinza/50 rounded-lg p-5 border border-leme-verde/20 card-hover">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-lg font-bold">Minecraft</h4>
+                        <span class="bg-leme-verde text-white text-xs px-2 py-1 rounded">Free</span>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">Java / Bedrock hosting. Mods, plugins, backups, DDoS protected.</p>
+                    <a href="#planos" class="block w-full text-center bg-leme-verde/20 hover:bg-leme-verde/30 text-leme-verde py-2 rounded transition">Select</a>
+                </div>
+            </div>
+
+            <!-- PLANOS IGUAL AO ORIGINAL -->
+            <div class="bg-leme-cinza/40 rounded-xl border border-leme-verde/20 p-6 shadow-lg" id="planos">
+                <h4 class="text-xl font-bold mb-5 text-center">SA-MP Hosting Plan</h4>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="mb-4">
+                            <span class="text-4xl font-bold text-white">$0</span>
+                            <span class="text-gray-400"> / month</span>
+                        </div>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex items-center gap-2"><i class="fa fa-check text-leme-verde"></i> 1 GB RAM</li>
+                            <li class="flex items-center gap-2"><i class="fa fa-check text-leme-verde"></i> 1 GHz CPU</li>
+                            <li class="flex items-center gap-2"><i class="fa fa-check text-leme-verde"></i> 10 GB NVMe SSD</li>
+                            <li class="flex items-center gap-2"><i class="fa fa-check text-leme-verde"></i> 100 Mbps Port</li>
+                            <li class="flex items-center gap-2 text-gray-400"><i class="fa fa-times text-leme-vermelho"></i> No 24/7 Uptime (Free limit)</li>
+                            <li class="flex items-center gap-2 text-gray-400"><i class="fa fa-times text-leme-vermelho"></i> No Automatic Backups</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm mb-2">Server Location</label>
+                        <select class="w-full bg-leme-escuro border border-leme-cinza rounded p-2 mb-4">
+                            <option>Europe, Germany</option>
+                            <option>Europe, France</option>
+                            <option>Europe, Finland</option>
+                            <option>Europe, Poland</option>
+                            <option>North America, USA</option>
+                            <option>South America, Brazil 🇧🇷</option>
+                        </select>
+
+                        <button class="w-full bg-leme-verde hover:bg-leme-verde
